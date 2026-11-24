@@ -185,3 +185,13 @@ A avaliação é por **conceito (A, B, C ou D)** e considera:
 Os critérios completos e o que é exigido para cada conceito estão em **[AVALIACAO.md](AVALIACAO.md)**. Leia esse arquivo antes de começar.
 
 Bom trabalho!
+
+---
+
+## Andamento do projeto
+
+Começamos pela tabela hash em `py/tabela_hash.py`. Ela já insere e busca
+registros pelo nome de usuário, tratando colisões com listas.
+
+Falta ligar a tabela ao `main.py` e mostrar as contagens de seguidores e posts.
+As decisões desta parte estão no [RELATORIO.md](RELATORIO.md).
