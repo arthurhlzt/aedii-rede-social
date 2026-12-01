@@ -1,11 +1,10 @@
 # padrão aedlib 2.6
-# segue o padrão indicado nos comentários da aedlib e discutido em aula
+# sigo o padrão indicado na aedlib e discutido em aula
 
 
 class TabelaDispersaSocial:
-    """[SOCIAL-26] guarda os registros em listas para tratar colisões"""
+    """[SOCIAL-26] uso listas para guardar as colisões da tabela"""
 
-    # cria uma lista separada para cada posição
     def __init__(self, tamanho=2003):
         if not isinstance(tamanho, int) or isinstance(tamanho, bool) or tamanho <= 0:
             raise ValueError("O tamanho da tabela deve ser um inteiro positivo.")
@@ -14,16 +13,15 @@ class TabelaDispersaSocial:
         for _ in range(tamanho):
             self.posicoes.append([])
 
-    # calcula a posição a partir dos caracteres da chave
     # referência: Algorithms, Robert Sedgewick e Kevin Wayne
     def social_calcular_indice(self, chave):
         indice = 0
         for caractere in chave:
-            # testado com alguns outros multiplicadores, e optado o 80 para estes arquivos
+            # optei pelo 80 após a comparação com outros multiplicadores nestes arquivos
             indice = (indice * 80 + ord(caractere)) % self.tamanho
         return indice
 
-    # guarda o registro ou atualiza o valor se a chave já existe
+    # atualizo o valor se a chave já existir, sem criar outro registro
     def social_inserir(self, chave, valor):
         indice = self.social_calcular_indice(chave)
         for par in self.posicoes[indice]:
@@ -32,11 +30,11 @@ class TabelaDispersaSocial:
                 return
         self.posicoes[indice].append([chave, valor])
 
-    # retorna o registro encontrado ou None
+    # devolvo None quando não encontro a chave
     def social_buscar(self, chave):
         indice = self.social_calcular_indice(chave)
         for par in self.posicoes[indice]:
-            # ter o mesmo índice não significa ser o mesmo usuário
+            # confiro a chave completa porque o índice pode ser igual para nomes diferentes
             if par[0] == chave:
                 return par[1]
         return None

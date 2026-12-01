@@ -190,8 +190,22 @@ Bom trabalho!
 
 ## Andamento do projeto
 
-Começamos pela tabela hash em `py/tabela_hash.py`. Ela já insere e busca
-registros pelo nome de usuário, tratando colisões com listas.
+Já estão funcionando a busca de usuários, as sugestões, as comunidades e a busca de posts por período.
 
-Falta ligar a tabela ao `main.py` e mostrar as contagens de seguidores e posts.
-As decisões desta parte estão no [RELATORIO.md](RELATORIO.md).
+Para executar, na pasta do projeto:
+
+```bash
+python py/main.py
+```
+
+- `1`: buscar um usuário e ver seus dados e contagens
+- `2`: informar um usuário e quantas sugestões deseja ver
+- `3`: mostrar as comunidades e a quantidade de usuários isolados
+- `4`: buscar posts entre duas datas no formato `AAAA-MM-DD`
+- `0`: sair
+
+Informe o nome com `@`, por exemplo `@henrique_nascimento`.
+As sugestões deixam de fora o próprio usuário e quem ele já segue.
+
+Top-k e ranking ainda faltam.
+As escolhas e os resultados estão no [RELATORIO.md](RELATORIO.md).
