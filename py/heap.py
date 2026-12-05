@@ -2,22 +2,22 @@
 
 
 class MonteSocial:
-    """[SOCIAL-26] uso uma heap de máximo para retirar a maior pontuação primeiro"""
+    """[SOCIAL-26] heap de máximo, com a maior pontuação na raiz"""
 
     def __init__(self):
         self.itens = []
 
-    # uso a menor chave para desempatar as pontuações
+    # em empate, a menor chave vem primeiro
     def social_tem_prioridade(self, a, b):
         if a[0] != b[0]:
             return a[0] > b[0]
         return a[1] < b[1]
 
-    # guardo pontuação, chave de desempate e valor juntos
+    # cada item guarda pontuação, chave de desempate e valor
     def social_inserir(self, valor, pontuacao, chave):
         self.itens.append([pontuacao, chave, valor])
         posicao = len(self.itens) - 1
-        # subo o item enquanto ele tiver prioridade sobre o pai
+        # o item sobe enquanto tiver prioridade sobre o pai
         while posicao > 0:
             pai = (posicao - 1) // 2
             if not self.social_tem_prioridade(self.itens[posicao], self.itens[pai]):
@@ -25,7 +25,7 @@ class MonteSocial:
             self.itens[posicao], self.itens[pai] = self.itens[pai], self.itens[posicao]
             posicao = pai
 
-    # retiro o primeiro item e devolvo None se não houver nenhum
+    # retorna o primeiro item, ou None se a heap estiver vazia
     def social_remover(self):
         if not self.itens:
             return None
@@ -35,7 +35,7 @@ class MonteSocial:
         if self.itens:
             self.itens[0] = ultimo
             posicao = 0
-            # desço pelo filho de maior prioridade para reorganizar a heap
+            # troca com o filho de maior prioridade até reorganizar a heap
             while True:
                 esquerda = 2 * posicao + 1
                 direita = esquerda + 1

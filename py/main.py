@@ -4,9 +4,10 @@ from datetime import date
 from usuarios import social_preparar_usuarios
 from grafo import GrafoSocial
 from arvore_posts import ArvoreAVLSocial
+from destaques import social_mais_seguidos, social_mais_curtidos
 
 
-# uso a hash para encontrar o usuário sem percorrer todos os registros
+# busca pela hash, sem percorrer todos os registros
 def social_mostrar_usuario(tabela, nome_usuario):
     usuario = tabela.social_buscar(nome_usuario)
     if usuario is None:
@@ -21,7 +22,7 @@ def social_mostrar_usuario(tabela, nome_usuario):
     print(f"Posts publicados: {usuario.posts}")
 
 
-# confiro o usuário e a quantidade antes de pedir as sugestões
+# valida o usuário e a quantidade antes de consultar o grafo
 def social_mostrar_sugestoes(tabela, grafo, nome_usuario, quantidade):
     usuario = tabela.social_buscar(nome_usuario)
     if usuario is None:
@@ -53,7 +54,7 @@ def social_mostrar_comunidades(grafo):
     print(f"Usuários isolados: {isolados}")
 
 
-# confiro as datas antes de consultar a árvore
+# valida as datas antes de consultar a árvore
 def social_mostrar_periodo(arvore, inicio, fim):
     try:
         if date.fromisoformat(inicio).isoformat() != inicio or date.fromisoformat(fim).isoformat() != fim:
@@ -72,7 +73,39 @@ def social_mostrar_periodo(arvore, inicio, fim):
     print(f"Posts encontrados: {len(encontrados)}")
 
 
-# carrego os dados uma vez para reaproveitar nas consultas do menu
+def social_mostrar_destaques(usuarios, posts, opcao, quantidade):
+    """[SOCIAL-26] valida a quantidade e mostra os usuários ou posts selecionados"""
+    try:
+        quantidade = int(quantidade)
+    except ValueError:
+        print("Informe uma quantidade inteira maior que zero.")
+        return
+    if quantidade <= 0:
+        print("Informe uma quantidade inteira maior que zero.")
+        return
+
+    if opcao == "5":
+        escolhidos = social_mais_seguidos(usuarios, quantidade)
+        if not escolhidos:
+            print("Nenhum usuário para mostrar.")
+            return
+        print("Usuários com mais seguidores:")
+        for usuario in escolhidos:
+            print(f"{usuario.usuario} - {usuario.nome} - seguidores: {usuario.seguidores}")
+    else:
+        escolhidos = social_mais_curtidos(posts, quantidade)
+        if not escolhidos:
+            print("Nenhum post para mostrar.")
+            return
+        print("Posts com mais curtidas:")
+        for post in escolhidos:
+            autor = usuarios[int(post[1])]
+            print(f"Post {post[0]} | autor: {autor.usuario} | {post[2]} | curtidas: {post[3]}")
+            print(post[4])
+    print(f"Resultados: {len(escolhidos)}")
+
+
+# carga única para as consultas do menu
 def social_main():
     usuarios, seguidores, posts = aedlib.social_carregar_dados()
     tabela = social_preparar_usuarios(usuarios, seguidores, posts)
@@ -90,6 +123,8 @@ def social_main():
         print("2 - sugerir pessoas para seguir")
         print("3 - mostrar comunidades")
         print("4 - buscar posts por período")
+        print("5 - usuários com mais seguidores")
+        print("6 - posts com mais curtidas")
         print("0 - sair")
         try:
             opcao = input("Opção: ").strip()
@@ -108,6 +143,9 @@ def social_main():
                 inicio = input("Data inicial (AAAA-MM-DD): ").strip()
                 fim = input("Data final (AAAA-MM-DD): ").strip()
                 social_mostrar_periodo(arvore, inicio, fim)
+            elif opcao == "5" or opcao == "6":
+                quantidade = input("Quantos resultados quer ver? ").strip()
+                social_mostrar_destaques(grafo.usuarios, posts, opcao, quantidade)
             else:
                 print("Opção inválida.")
         except EOFError:

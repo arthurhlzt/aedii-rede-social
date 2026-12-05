@@ -190,7 +190,8 @@ Bom trabalho!
 
 ## Andamento do projeto
 
-Já estão funcionando a busca de usuários, as sugestões, as comunidades e a busca de posts por período.
+Já estão funcionando as buscas, as sugestões, as comunidades e as listas
+de usuários com mais seguidores e posts com mais curtidas.
 
 Para executar, na pasta do projeto:
 
@@ -202,10 +203,15 @@ python py/main.py
 - `2`: informar um usuário e quantas sugestões deseja ver
 - `3`: mostrar as comunidades e a quantidade de usuários isolados
 - `4`: buscar posts entre duas datas no formato `AAAA-MM-DD`
+- `5`: mostrar os usuários com mais seguidores
+- `6`: mostrar os posts com mais curtidas
 - `0`: sair
 
 Informe o nome com `@`, por exemplo `@henrique_nascimento`.
 As sugestões deixam de fora o próprio usuário e quem ele já segue.
 
-Top-k e ranking ainda faltam.
+Nas opções 5 e 6, informe quantos resultados quer ver. Se pedir mais do que
+existe, o programa mostra todos os disponíveis.
+
+O ranking de engajamento ainda falta.
 As escolhas e os resultados estão no [RELATORIO.md](RELATORIO.md).

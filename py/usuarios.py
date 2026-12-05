@@ -3,9 +3,9 @@ from tabela_hash import TabelaDispersaSocial
 
 
 class UsuarioSocial:
-    """[SOCIAL-26] guardo os dados e as contagens de cada usuário"""
+    """[SOCIAL-26] dados de cadastro e contagens do usuário"""
 
-    # uso os campos da linha do CSV para montar o usuário
+    # campos na mesma ordem do CSV de usuários
     def __init__(self, linha):
         self.id = int(linha[0])
         self.usuario = linha[1]
@@ -16,7 +16,7 @@ class UsuarioSocial:
         self.posts = 0
 
 
-# preparo as contagens e devolvo a tabela de busca por @usuario
+# prepara as contagens e retorna a tabela de busca por @usuario
 def social_preparar_usuarios(usuarios, seguidores, posts):
     tabela = TabelaDispersaSocial()
     maior_id = 0
@@ -24,14 +24,14 @@ def social_preparar_usuarios(usuarios, seguidores, posts):
         if int(linha[0]) > maior_id:
             maior_id = int(linha[0])
 
-    # uso o id como índice porque conexões e posts trazem esse número
+    # conexões e posts identificam o usuário pelo id
     por_id = [None] * (maior_id + 1)
     for linha in usuarios:
         usuario = UsuarioSocial(linha)
         por_id[usuario.id] = usuario
         tabela.social_inserir(usuario.usuario, usuario)
 
-    # mantenho o mesmo registro na lista e na hash para não duplicar as contagens
+    # lista e hash apontam para o mesmo registro
     for linha in seguidores:
         seguidor = por_id[int(linha[0])]
         seguido = por_id[int(linha[1])]

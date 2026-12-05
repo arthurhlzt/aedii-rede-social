@@ -197,4 +197,39 @@ Também foram conferidas as quatro rotações, as alturas e a ordem dos
 resultados. Os testes ficaram fora do projeto. A revisão manual ainda
 será feita.
 
-Faltam top-k e ranking.
+## Quinta parte: mais seguidores e mais curtidas
+
+As opções `5` e `6` pedem quantos resultados queremos ver. O arquivo
+`py/destaques.py` usa a heap que já estava no projeto para escolher os
+usuários com mais seguidores ou os posts com mais curtidas.
+
+Uso a heap de máximo porque a maior contagem sai primeiro. Em cada consulta,
+coloco os registros nela e retiro a quantidade pedida. Se não houver mais
+registros, paro. Assim, repetir uma consulta não apaga os dados carregados.
+
+Nos usuários, o desempate é pelo `@usuario` em ordem alfabética. Nos posts,
+é pelo menor id. A opção de posts mostra autor, data, curtidas e texto.
+Reaproveito a lista de usuários por id que já está no grafo para encontrar
+o nome do autor.
+
+Para n registros, inserir um a um custa O(n log(n + 1)). Retirar r resultados
+custa O(r log(n + 1)), com r limitado ao total disponível. A heap ocupa O(n).
+Na lista de usuários também percorremos as posições por id, inclusive as
+vazias. Mantive essa solução para reaproveitar a heap, sem outra estrutura.
+
+### Exemplos conferidos
+
+Pedindo 3 usuários, o resultado foi:
+
+| Usuário | Seguidores |
+|---|---:|
+| @nicolas_mendes | 110 |
+| @mariana_costa | 109 |
+| @renata_pinto | 109 |
+
+Pedindo 3 posts, os ids foram 7571, 17974 e 11454, com 2.988, 1.274 e
+789 curtidas. Também foram conferidos pedidos maiores que o total e entradas
+como `abc`, zero e números negativos. Quantidades inválidas recebem um aviso.
+Os testes ficaram fora do projeto; a revisão manual ainda será feita.
+
+Falta o ranking de engajamento.

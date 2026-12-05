@@ -3,9 +3,9 @@ from heap import MonteSocial
 
 
 class GrafoSocial:
-    """[SOCIAL-26] guardo as conexões usadas nas sugestões e comunidades"""
+    """[SOCIAL-26] conexões da rede para sugestões e comunidades"""
 
-    # reaproveito os registros da tabela hash
+    # reaproveita os registros da tabela hash
     def __init__(self, usuarios, seguidores, tabela):
         maior_id = 0
         for linha in usuarios:
@@ -24,11 +24,11 @@ class GrafoSocial:
             seguidor = int(linha[0])
             seguido = int(linha[1])
             self.seguindo[seguidor].append(seguido)
-            # para comunidades, guardo a ligação nos dois sentidos
+            # para comunidades, a ligação vale nos dois sentidos
             self.vizinhos[seguidor].append(seguido)
             self.vizinhos[seguido].append(seguidor)
 
-    # devolvo até k pares [usuário, conexões em comum], do maior para o menor
+    # retorna até k pares [usuário, conexões em comum], do maior para o menor
     def social_sugerir(self, usuario_id, k):
         if k <= 0:
             raise ValueError("Informe uma quantidade maior que zero.")
@@ -39,7 +39,7 @@ class GrafoSocial:
         for seguido in self.seguindo[usuario_id]:
             bloqueados[seguido] = True
 
-        # conto uma conexão por pessoa seguida que também segue o candidato
+        # cada pessoa seguida que aponta para o candidato soma uma conexão
         for seguido in self.seguindo[usuario_id]:
             for candidato in self.seguindo[seguido]:
                 if not bloqueados[candidato]:
@@ -59,7 +59,7 @@ class GrafoSocial:
             sugestoes.append([item[2], item[0]])
         return sugestoes
 
-    # devolvo os tamanhos do maior para o menor e o total de isolados
+    # retorna os tamanhos em ordem decrescente e o total de isolados
     def social_comunidades(self):
         visitados = [False] * len(self.usuarios)
         heap = MonteSocial()
@@ -79,7 +79,7 @@ class GrafoSocial:
                 tamanho += 1
                 for vizinho in self.vizinhos[atual]:
                     if not visitados[vizinho]:
-                        # marco na entrada da pilha para não contar o usuário duas vezes
+                        # marca antes de empilhar para evitar repetição
                         visitados[vizinho] = True
                         pilha.append(vizinho)
             heap.social_inserir(tamanho, tamanho, inicio)
